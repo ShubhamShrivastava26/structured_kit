@@ -5,3 +5,5 @@
 - Add typed shapes and fields, with validation and JSON Schema output.
 - Read an existing JSON Schema with `Shape.fromJsonSchema`.
 - Show typed fields while a reply is still arriving.
+- Add `StructuredKit` with `generate` and `stream`, and one retry by default.
+- Add `ReplayModel` and `RecordingModel` for tests without a model.
