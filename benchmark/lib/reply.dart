@@ -26,6 +26,14 @@ final class RecordedReply {
   String get finishReason => json['finish_reason']! as String;
   List<String> get chunks => (json['chunks']! as List<Object?>).cast();
   String get text => chunks.join();
+  String get schemaName => json['schema']! as String;
+  String get id => '$model ${mode.name} $promptId';
+
+  /// What was sent to the model.
+  String get message {
+    final messages = json['messages']! as List<Object?>;
+    return (messages.single! as Map<String, Object?>)['content']! as String;
+  }
 
   /// Writes the whole file or nothing, so a stopped run leaves no half file.
   void write(File file) {
