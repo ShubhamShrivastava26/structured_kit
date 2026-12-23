@@ -1,4 +1,5 @@
 import 'package:structured_kit/src/engine/prompt.dart';
+import 'package:structured_kit/src/issue.dart';
 import 'package:test/test.dart';
 
 void main() {
@@ -13,5 +14,13 @@ void main() {
       'Reply with the JSON object only.\n'
       '{"type":"object"}',
     );
+  });
+
+  test('the retry prompt lists only the first five problems', () {
+    final prompt = buildRetryPrompt('A quick dal', {}, [
+      for (var i = 1; i <= 7; i++) Issue(r'$', 'problem $i'),
+    ]);
+    expect(prompt, contains('- \$: problem 5\n- and 2 more\n'));
+    expect(prompt, isNot(contains('problem 6')));
   });
 }
