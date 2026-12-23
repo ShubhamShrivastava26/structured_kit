@@ -1,0 +1,9 @@
+.dart_tool/
+.packages
+build/
+coverage/
+# A package resolves for its users, so its own lock file is not shared.
+/pubspec.lock
+.DS_Store
+.idea/
+*.iml

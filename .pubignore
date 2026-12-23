@@ -1,0 +1,15 @@
+# Same as .gitignore, which this file replaces when publishing.
+.dart_tool/
+.packages
+build/
+coverage/
+/pubspec.lock
+.DS_Store
+.idea/
+*.iml
+
+# Development only.
+/benchmark/
+/*.md
+!/README.md
+!/CHANGELOG.md
