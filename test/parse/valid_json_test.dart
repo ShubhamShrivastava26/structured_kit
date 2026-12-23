@@ -14,8 +14,9 @@ void main() {
     expect(parser.repairs, isEmpty, reason: json);
     final expected = jsonDecode(json);
     expect(parser.root!.value, expected, reason: json);
-    // Also tells 1 from 1.0 and keeps the order of keys.
-    expect('${parser.root!.value}', '$expected');
+    // Also tells 1 from 1.0 and keeps the order of keys. In JavaScript there is
+    // no 1.0, and jsonDecode moves keys such as "1" to the front.
+    if (!identical(0, 0.0)) expect('${parser.root!.value}', '$expected');
     expect(parser.root!.complete, isTrue);
   }
 
@@ -75,7 +76,7 @@ Object? _randomValue(Random random, int depth) => switch (random.nextInt(
 )) {
   0 => null,
   1 => random.nextBool(),
-  2 => random.nextInt(1 << 32) - (1 << 31),
+  2 => random.nextInt(0x100000000) - (1 << 31),
   3 => (random.nextDouble() - 0.5) * pow(10, random.nextInt(30) - 10),
   4 || 5 => _randomString(random),
   6 => [
