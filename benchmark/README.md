@@ -1,0 +1,26 @@
+# Benchmark
+
+Prompts, saved model replies and scoring for `structured_kit`. This is a
+separate project, so nothing here becomes a dependency of the package.
+
+- `lib/prompts.dart` builds 160 prompts from known records: four schemas with 40
+  prompts each. Ten per schema are for writing repair rules. The other 30 are
+  held back and scored once, after the rules are frozen.
+- `replies/rules/` holds the rule-writing replies, one file each, with the
+  prompt, chunks, model, settings and date.
+- `results/rule_failures.json` lists why those replies fail and which ones.
+
+All names, orders and reviews are made up.
+
+Count the failures again from the saved replies. No model is needed:
+
+```bash
+dart run bin/count_failures.dart
+```
+
+Record replies with a local [Ollama](https://ollama.com) server. Replies already
+saved are skipped, so it can be stopped and started again:
+
+```bash
+dart run bin/record.dart rules
+```
