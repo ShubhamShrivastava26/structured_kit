@@ -8,3 +8,6 @@
   lists of objects.
 - Add `StructuredKit` with `generate` and `stream`, and one retry by default.
 - Add `ReplayModel` and `RecordingModel` for tests without a model.
+- Add `OpenAICompatibleModel`, `AnthropicModel` and `GeminiModel` in
+  `models.dart`. The last two were built from the documentation and have not
+  been tried against the live services.
