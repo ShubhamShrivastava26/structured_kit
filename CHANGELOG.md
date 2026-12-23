@@ -2,3 +2,6 @@
 
 - Not published yet.
 - Add a streaming JSON parser that repairs common mistakes and reports each one.
+- Add typed shapes and fields, with validation and JSON Schema output.
+- Read an existing JSON Schema with `Shape.fromJsonSchema`.
+- Show typed fields while a reply is still arriving.

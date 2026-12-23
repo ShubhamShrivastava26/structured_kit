@@ -3,6 +3,7 @@ import 'dart:convert';
 import '../issue.dart';
 import '../repair.dart';
 import 'json_node.dart';
+import 'path.dart';
 
 /// Reads one JSON object from a model's reply, a chunk at a time.
 ///
@@ -704,13 +705,7 @@ final class _Open {
     _ => _segment(nextKey),
   };
 
-  static final _plainKey = RegExp(r'^[A-Za-z_$][\w$]*$');
-
-  static String _segment(String? key) => switch (key) {
-    null => '',
-    _ when _plainKey.hasMatch(key) => '.$key',
-    _ => '[${jsonEncode(key)}]',
-  };
+  static String _segment(String? key) => key == null ? '' : keySegment(key);
 
   /// Adds a finished value, or an object or list that has just opened.
   void put(Object? value) {
