@@ -1,0 +1,184 @@
+{
+  "about": "Rule-writing replies only. One reply can have several causes. After a mistake with no clear meaning, later ones are not counted.",
+  "replies": {
+    "gemma3:1b prompt": 40,
+    "gemma3:1b schema": 40,
+    "granite4.1:3b prompt": 40,
+    "granite4.1:3b schema": 40,
+    "qwen3.5:0.8b prompt": 40,
+    "qwen3.5:0.8b schema": 40
+  },
+  "clean": {
+    "gemma3:1b prompt": 0,
+    "gemma3:1b schema": 40,
+    "granite4.1:3b prompt": 39,
+    "granite4.1:3b schema": 40,
+    "qwen3.5:0.8b prompt": 23,
+    "qwen3.5:0.8b schema": 40
+  },
+  "causes": {
+    "code fence": {
+      "total": 42,
+      "replies": {
+        "gemma3:1b prompt": [
+          "event-00",
+          "event-04",
+          "event-08",
+          "event-12",
+          "event-16",
+          "event-20",
+          "event-24",
+          "event-28",
+          "event-32",
+          "event-36",
+          "order-00",
+          "order-04",
+          "order-08",
+          "order-12",
+          "order-16",
+          "order-20",
+          "order-24",
+          "order-28",
+          "order-32",
+          "order-36",
+          "recipe-00",
+          "recipe-04",
+          "recipe-08",
+          "recipe-12",
+          "recipe-16",
+          "recipe-20",
+          "recipe-24",
+          "recipe-28",
+          "recipe-32",
+          "recipe-36",
+          "review-00",
+          "review-04",
+          "review-08",
+          "review-12",
+          "review-16",
+          "review-20",
+          "review-24",
+          "review-28",
+          "review-32",
+          "review-36"
+        ],
+        "qwen3.5:0.8b prompt": [
+          "order-24",
+          "review-20"
+        ]
+      }
+    },
+    "copied the schema": {
+      "total": 22,
+      "replies": {
+        "gemma3:1b prompt": [
+          "recipe-00",
+          "recipe-08",
+          "review-00",
+          "review-04",
+          "review-08",
+          "review-12",
+          "review-16",
+          "review-20",
+          "review-24",
+          "review-28",
+          "review-32",
+          "review-36"
+        ],
+        "qwen3.5:0.8b prompt": [
+          "event-08",
+          "event-12",
+          "order-00",
+          "order-12",
+          "recipe-04",
+          "recipe-32",
+          "review-00",
+          "review-08",
+          "review-16",
+          "review-24"
+        ]
+      }
+    },
+    "schema: extra field": {
+      "total": 14,
+      "replies": {
+        "gemma3:1b prompt": [
+          "event-00",
+          "event-16",
+          "event-20",
+          "event-28",
+          "order-00",
+          "order-04",
+          "order-08",
+          "order-12",
+          "order-16",
+          "order-20",
+          "order-24",
+          "order-28",
+          "order-32",
+          "order-36"
+        ]
+      }
+    },
+    "schema: missing": {
+      "total": 8,
+      "replies": {
+        "gemma3:1b prompt": [
+          "order-00",
+          "order-04",
+          "order-12",
+          "order-20",
+          "order-24",
+          "order-28",
+          "order-32",
+          "order-36"
+        ]
+      }
+    },
+    "schema: wrong type": {
+      "total": 5,
+      "replies": {
+        "qwen3.5:0.8b prompt": [
+          "order-28",
+          "recipe-16",
+          "recipe-20",
+          "recipe-24",
+          "recipe-36"
+        ]
+      }
+    },
+    "ends inside the object": {
+      "total": 2,
+      "replies": {
+        "gemma3:1b prompt": [
+          "recipe-12",
+          "recipe-20"
+        ]
+      }
+    },
+    "repeated key": {
+      "total": 1,
+      "replies": {
+        "gemma3:1b prompt": [
+          "review-32"
+        ]
+      }
+    },
+    "unescaped quote in a string": {
+      "total": 1,
+      "replies": {
+        "granite4.1:3b prompt": [
+          "recipe-24"
+        ]
+      }
+    },
+    "text around the object": {
+      "total": 1,
+      "replies": {
+        "qwen3.5:0.8b prompt": [
+          "event-08"
+        ]
+      }
+    }
+  }
+}
