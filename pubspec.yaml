@@ -1,0 +1,13 @@
+name: structured_kit
+description: >-
+  Typed, validated structured output from LLMs in Dart. Repairs common JSON
+  mistakes, streams typed partial values and retries when needed.
+version: 0.1.0-dev
+repository: https://github.com/ShubhamShrivastava26/structured_kit
+
+environment:
+  sdk: ^3.9.0
+
+dev_dependencies:
+  lints: ^6.1.0
+  test: ^1.26.0
