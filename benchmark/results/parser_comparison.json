@@ -1,0 +1,240 @@
+{
+  "about": "partial_json 0.2.0 with repair: true, on the same chunks. \"Read\" means a whole object came back, not that its values are right.",
+  "recorded_replies": {
+    "total": 240,
+    "both_read": 237,
+    "both_read_with_the_same_value": 237,
+    "only_structured_kit_read": [],
+    "only_partial_json_read": [],
+    "neither_read": [
+      "gemma3:1b prompt recipe-12: $: the reply ended before the object was complete | Expected \",\" or \"}\" at line 3, column 1",
+      "gemma3:1b prompt recipe-20: $: the reply ended before the object was complete | Expected \",\" or \"}\" at line 3, column 1",
+      "granite4.1:3b prompt recipe-24: $.steps[2]: unescaped quote inside the string | Expected \",\" or \"]\" at line 1, column 168"
+    ]
+  },
+  "written_mistakes": {
+    "code fence": {
+      "input": "```json\n{\"a\": 1, \"b\": \"x\"}\n```",
+      "structured_kit": {
+        "value": {
+          "a": 1,
+          "b": "x"
+        },
+        "repairs_reported": 2
+      },
+      "partial_json": {
+        "value": {
+          "a": 1,
+          "b": "x"
+        }
+      }
+    },
+    "text around the object": {
+      "input": "Here it is: {\"a\": 1, \"b\": \"x\"} Bye.",
+      "structured_kit": {
+        "value": {
+          "a": 1,
+          "b": "x"
+        },
+        "repairs_reported": 2
+      },
+      "partial_json": {
+        "value": {
+          "a": 1,
+          "b": "x"
+        }
+      }
+    },
+    "thinking tags": {
+      "input": "<think>Is it {\"a\": 2}?</think>{\"a\": 1, \"b\": \"x\"}",
+      "structured_kit": {
+        "value": {
+          "a": 1,
+          "b": "x"
+        },
+        "repairs_reported": 1
+      },
+      "partial_json": {
+        "value": {
+          "a": 2
+        }
+      }
+    },
+    "trailing comma": {
+      "input": "{\"a\": 1, \"b\": \"x\",}",
+      "structured_kit": {
+        "value": {
+          "a": 1,
+          "b": "x"
+        },
+        "repairs_reported": 1
+      },
+      "partial_json": {
+        "value": {
+          "a": 1,
+          "b": "x"
+        }
+      }
+    },
+    "comment": {
+      "input": "{\"a\": 1, /* b */ \"b\": \"x\"} ",
+      "structured_kit": {
+        "value": {
+          "a": 1,
+          "b": "x"
+        },
+        "repairs_reported": 1
+      },
+      "partial_json": {
+        "value": {
+          "a": 1,
+          "b": "x"
+        }
+      }
+    },
+    "single quotes": {
+      "input": "{\"a\": 1, 'b': 'x'}",
+      "structured_kit": {
+        "value": {
+          "a": 1,
+          "b": "x"
+        },
+        "repairs_reported": 2
+      },
+      "partial_json": {
+        "value": {
+          "a": 1,
+          "b": "x"
+        }
+      }
+    },
+    "curly quotes": {
+      "input": "{\"a\": 1, \"b\": “x”}",
+      "structured_kit": {
+        "value": {
+          "a": 1,
+          "b": "x"
+        },
+        "repairs_reported": 1
+      },
+      "partial_json": {
+        "value": {
+          "a": 1
+        },
+        "problem": "Unexpected character \"“\" at line 1, column 15"
+      }
+    },
+    "unquoted key": {
+      "input": "{\"a\": 1, b: \"x\"}",
+      "structured_kit": {
+        "value": {
+          "a": 1,
+          "b": "x"
+        },
+        "repairs_reported": 1
+      },
+      "partial_json": {
+        "value": {
+          "a": 1,
+          "b": "x"
+        }
+      }
+    },
+    "Python literal": {
+      "input": "{\"a\": 1, \"b\": None}",
+      "structured_kit": {
+        "value": {
+          "a": 1,
+          "b": null
+        },
+        "repairs_reported": 1
+      },
+      "partial_json": {
+        "value": {
+          "a": 1,
+          "b": null
+        }
+      }
+    },
+    "raw line break": {
+      "input": "{\"a\": 1, \"b\": \"x\ny\"}",
+      "structured_kit": {
+        "value": {
+          "a": 1,
+          "b": "x\ny"
+        },
+        "repairs_reported": 1
+      },
+      "partial_json": {
+        "value": {
+          "a": 1,
+          "b": "x"
+        },
+        "problem": "A control character in a string at line 1, column 17"
+      }
+    },
+    "missing comma": {
+      "input": "{\"a\": 1, \"b\": \"x\"\n\"c\": 2}",
+      "structured_kit": {
+        "value": {
+          "a": 1
+        },
+        "problem": "$.b: missing comma after the value"
+      },
+      "partial_json": {
+        "value": {
+          "a": 1,
+          "b": "x"
+        },
+        "problem": "Expected \",\" or \"}\" at line 2, column 1"
+      }
+    },
+    "unescaped quote": {
+      "input": "{\"a\": 1, \"b\": \"Use a 6\" pan\"}",
+      "structured_kit": {
+        "value": {
+          "a": 1
+        },
+        "problem": "$.b: unescaped quote inside the string"
+      },
+      "partial_json": {
+        "value": {
+          "a": 1,
+          "b": "Use a 6"
+        },
+        "problem": "Expected \",\" or \"}\" at line 1, column 25"
+      }
+    },
+    "unquoted text": {
+      "input": "{\"a\": 1, \"b\": soon}",
+      "structured_kit": {
+        "value": {
+          "a": 1
+        },
+        "problem": "$.b: text without quotes, starting with \"soon\""
+      },
+      "partial_json": {
+        "value": {
+          "a": 1
+        },
+        "problem": "Unexpected character \"s\" at line 1, column 15"
+      }
+    },
+    "cut off": {
+      "input": "{\"a\": 1, \"b\": \"x",
+      "structured_kit": {
+        "value": {
+          "a": 1
+        },
+        "problem": "$.b: the reply ended before the object was complete"
+      },
+      "partial_json": {
+        "value": {
+          "a": 1,
+          "b": "x"
+        },
+        "problem": "The JSON ended in the middle at line 1, column 17"
+      }
+    }
+  }
+}

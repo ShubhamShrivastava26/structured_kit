@@ -9,13 +9,16 @@ separate project, so nothing here becomes a dependency of the package.
 - `replies/rules/` holds the rule-writing replies, one file each, with the
   prompt, chunks, model, settings and date.
 - `results/rule_failures.json` lists why those replies fail and which ones.
+- `results/parser_comparison.json` compares the package's parser with partial_json
+  on the rule-writing replies and on one written example of each mistake.
 
 All names, orders and reviews are made up.
 
-Count the failures again from the saved replies. No model is needed:
+Rebuild both results files from the saved replies. No model is needed:
 
 ```bash
 dart run bin/count_failures.dart
+dart run bin/compare_parsers.dart
 ```
 
 Record replies with a local [Ollama](https://ollama.com) server. Replies already
