@@ -1,0 +1,12 @@
+data: {"id":"chatcmpl-1","object":"chat.completion.chunk","created":1,"model":"example","choices":[{"index":0,"delta":{"role":"assistant","content":""},"logprobs":null,"finish_reason":null}]}
+
+data: {"id":"chatcmpl-1","object":"chat.completion.chunk","created":1,"model":"example","choices":[{"index":0,"delta":{"content":"{\"title\":\"Dal\",\"minutes\":25,"},"logprobs":null,"finish_reason":null}]}
+
+data: {"id":"chatcmpl-1","object":"chat.completion.chunk","created":1,"model":"example","choices":[{"index":0,"delta":{"content":"\"level\":\"easy\",\"steps\":[\"Boil\"],\"note\":null}"},"logprobs":null,"finish_reason":null}]}
+
+data: {"id":"chatcmpl-1","object":"chat.completion.chunk","created":1,"model":"example","choices":[{"index":0,"delta":{},"logprobs":null,"finish_reason":"stop"}]}
+
+data: {"id":"chatcmpl-1","object":"chat.completion.chunk","created":1,"model":"example","choices":[],"usage":{"prompt_tokens":9,"completion_tokens":30,"total_tokens":39}}
+
+data: [DONE]
+

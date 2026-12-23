@@ -1,0 +1,6 @@
+data: {"candidates":[{"content":{"parts":[{"text":"A dal is quick.","thought":true}],"role":"model"},"index":0}],"modelVersion":"example","responseId":"r1"}
+
+data: {"candidates":[{"content":{"parts":[{"text":"{\"title\":\"Dal\",\"minutes\":25,"}],"role":"model"},"index":0}],"modelVersion":"example","responseId":"r1"}
+
+data: {"candidates":[{"content":{"parts":[{"text":"\"level\":\"easy\",\"steps\":[\"Boil\"],\"note\":null}"}],"role":"model"},"finishReason":"STOP","index":0}],"usageMetadata":{"promptTokenCount":9,"candidatesTokenCount":30,"totalTokenCount":39},"modelVersion":"example","responseId":"r1"}
+
