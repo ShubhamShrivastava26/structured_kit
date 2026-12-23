@@ -1,0 +1,899 @@
+{
+  "about": "Valid: the value matches the JSON Schema, checked by the same separate code for every tool. Wrong field: valid, but at least one field differs from the known right answer, with text compared exactly. Intervals are 95% Wilson intervals. The replies came from a Mac, so this measures the models and settings, not phone speed.",
+  "split": "heldBack",
+  "groups": {
+    "qwen3.5:0.8b, prompt mode": {
+      "replies": 120,
+      "retries": 59,
+      "steps": {
+        "Raw (jsonDecode)": {
+          "valid": 57,
+          "valid_percent": 47.5,
+          "valid_95_percent_interval": [
+            38.8,
+            56.4
+          ],
+          "all_fields_right": 16,
+          "valid_with_a_wrong_field": 41
+        },
+        "Extracted": {
+          "valid": 61,
+          "valid_percent": 50.8,
+          "valid_95_percent_interval": [
+            42.0,
+            59.6
+          ],
+          "all_fields_right": 17,
+          "valid_with_a_wrong_field": 44
+        },
+        "Repaired (StructuredKit, no retry)": {
+          "valid": 61,
+          "valid_percent": 50.8,
+          "valid_95_percent_interval": [
+            42.0,
+            59.6
+          ],
+          "all_fields_right": 17,
+          "valid_with_a_wrong_field": 44
+        },
+        "Retried (StructuredKit, one retry)": {
+          "valid": 72,
+          "valid_percent": 60.0,
+          "valid_95_percent_interval": [
+            51.1,
+            68.3
+          ],
+          "all_fields_right": 18,
+          "valid_with_a_wrong_field": 54
+        }
+      },
+      "other_packages": {
+        "partial_json 0.2.0": {
+          "valid": 61,
+          "valid_percent": 50.8,
+          "valid_95_percent_interval": [
+            42.0,
+            59.6
+          ],
+          "all_fields_right": 17,
+          "valid_with_a_wrong_field": 44,
+          "only_structured_kit_valid": [],
+          "only_this_package_valid": [],
+          "both_valid_with_different_values": []
+        },
+        "partial_json 0.2.0, repairJson": {
+          "valid": 61,
+          "valid_percent": 50.8,
+          "valid_95_percent_interval": [
+            42.0,
+            59.6
+          ],
+          "all_fields_right": 17,
+          "valid_with_a_wrong_field": 44,
+          "only_structured_kit_valid": [],
+          "only_this_package_valid": [],
+          "both_valid_with_different_values": []
+        },
+        "llm_schema 0.1.0": {
+          "valid": 61,
+          "valid_percent": 50.8,
+          "valid_95_percent_interval": [
+            42.0,
+            59.6
+          ],
+          "all_fields_right": 17,
+          "valid_with_a_wrong_field": 44,
+          "only_structured_kit_valid": [],
+          "only_this_package_valid": [],
+          "both_valid_with_different_values": []
+        },
+        "json_repair_flutter 2.0.2": {
+          "valid": 61,
+          "valid_percent": 50.8,
+          "valid_95_percent_interval": [
+            42.0,
+            59.6
+          ],
+          "all_fields_right": 17,
+          "valid_with_a_wrong_field": 44,
+          "only_structured_kit_valid": [],
+          "only_this_package_valid": [],
+          "both_valid_with_different_values": [
+            "qwen3.5:0.8b prompt review-33"
+          ]
+        }
+      },
+      "problems_in_first_replies": {
+        "copied the schema": 36,
+        "schema: wrong type": 17,
+        "code fence": 6,
+        "schema: extra field": 4,
+        "unescaped quote in a string": 3,
+        "missing comma": 1,
+        "text around the object": 1
+      }
+    },
+    "qwen3.5:0.8b, schema mode": {
+      "replies": 120,
+      "retries": 0,
+      "steps": {
+        "Raw (jsonDecode)": {
+          "valid": 120,
+          "valid_percent": 100.0,
+          "valid_95_percent_interval": [
+            96.9,
+            100.0
+          ],
+          "all_fields_right": 41,
+          "valid_with_a_wrong_field": 79
+        },
+        "Extracted": {
+          "valid": 120,
+          "valid_percent": 100.0,
+          "valid_95_percent_interval": [
+            96.9,
+            100.0
+          ],
+          "all_fields_right": 41,
+          "valid_with_a_wrong_field": 79
+        },
+        "Repaired (StructuredKit, no retry)": {
+          "valid": 120,
+          "valid_percent": 100.0,
+          "valid_95_percent_interval": [
+            96.9,
+            100.0
+          ],
+          "all_fields_right": 41,
+          "valid_with_a_wrong_field": 79
+        },
+        "Retried (StructuredKit, one retry)": {
+          "valid": 120,
+          "valid_percent": 100.0,
+          "valid_95_percent_interval": [
+            96.9,
+            100.0
+          ],
+          "all_fields_right": 41,
+          "valid_with_a_wrong_field": 79
+        }
+      },
+      "other_packages": {
+        "partial_json 0.2.0": {
+          "valid": 120,
+          "valid_percent": 100.0,
+          "valid_95_percent_interval": [
+            96.9,
+            100.0
+          ],
+          "all_fields_right": 41,
+          "valid_with_a_wrong_field": 79,
+          "only_structured_kit_valid": [],
+          "only_this_package_valid": [],
+          "both_valid_with_different_values": []
+        },
+        "partial_json 0.2.0, repairJson": {
+          "valid": 120,
+          "valid_percent": 100.0,
+          "valid_95_percent_interval": [
+            96.9,
+            100.0
+          ],
+          "all_fields_right": 41,
+          "valid_with_a_wrong_field": 79,
+          "only_structured_kit_valid": [],
+          "only_this_package_valid": [],
+          "both_valid_with_different_values": []
+        },
+        "llm_schema 0.1.0": {
+          "valid": 120,
+          "valid_percent": 100.0,
+          "valid_95_percent_interval": [
+            96.9,
+            100.0
+          ],
+          "all_fields_right": 41,
+          "valid_with_a_wrong_field": 79,
+          "only_structured_kit_valid": [],
+          "only_this_package_valid": [],
+          "both_valid_with_different_values": []
+        },
+        "json_repair_flutter 2.0.2": {
+          "valid": 120,
+          "valid_percent": 100.0,
+          "valid_95_percent_interval": [
+            96.9,
+            100.0
+          ],
+          "all_fields_right": 41,
+          "valid_with_a_wrong_field": 79,
+          "only_structured_kit_valid": [],
+          "only_this_package_valid": [],
+          "both_valid_with_different_values": []
+        }
+      },
+      "problems_in_first_replies": {}
+    },
+    "gemma3:1b, prompt mode": {
+      "replies": 120,
+      "retries": 70,
+      "steps": {
+        "Raw (jsonDecode)": {
+          "valid": 0,
+          "valid_percent": 0.0,
+          "valid_95_percent_interval": [
+            0.0,
+            3.1
+          ],
+          "all_fields_right": 0,
+          "valid_with_a_wrong_field": 0
+        },
+        "Extracted": {
+          "valid": 50,
+          "valid_percent": 41.7,
+          "valid_95_percent_interval": [
+            33.2,
+            50.6
+          ],
+          "all_fields_right": 15,
+          "valid_with_a_wrong_field": 35
+        },
+        "Repaired (StructuredKit, no retry)": {
+          "valid": 50,
+          "valid_percent": 41.7,
+          "valid_95_percent_interval": [
+            33.2,
+            50.6
+          ],
+          "all_fields_right": 15,
+          "valid_with_a_wrong_field": 35
+        },
+        "Retried (StructuredKit, one retry)": {
+          "valid": 51,
+          "valid_percent": 42.5,
+          "valid_95_percent_interval": [
+            34.0,
+            51.4
+          ],
+          "all_fields_right": 16,
+          "valid_with_a_wrong_field": 35
+        }
+      },
+      "other_packages": {
+        "partial_json 0.2.0": {
+          "valid": 50,
+          "valid_percent": 41.7,
+          "valid_95_percent_interval": [
+            33.2,
+            50.6
+          ],
+          "all_fields_right": 15,
+          "valid_with_a_wrong_field": 35,
+          "only_structured_kit_valid": [],
+          "only_this_package_valid": [],
+          "both_valid_with_different_values": []
+        },
+        "partial_json 0.2.0, repairJson": {
+          "valid": 50,
+          "valid_percent": 41.7,
+          "valid_95_percent_interval": [
+            33.2,
+            50.6
+          ],
+          "all_fields_right": 15,
+          "valid_with_a_wrong_field": 35,
+          "only_structured_kit_valid": [],
+          "only_this_package_valid": [],
+          "both_valid_with_different_values": []
+        },
+        "llm_schema 0.1.0": {
+          "valid": 50,
+          "valid_percent": 41.7,
+          "valid_95_percent_interval": [
+            33.2,
+            50.6
+          ],
+          "all_fields_right": 15,
+          "valid_with_a_wrong_field": 35,
+          "only_structured_kit_valid": [],
+          "only_this_package_valid": [],
+          "both_valid_with_different_values": []
+        },
+        "json_repair_flutter 2.0.2": {
+          "valid": 50,
+          "valid_percent": 41.7,
+          "valid_95_percent_interval": [
+            33.2,
+            50.6
+          ],
+          "all_fields_right": 9,
+          "valid_with_a_wrong_field": 41,
+          "only_structured_kit_valid": [],
+          "only_this_package_valid": [],
+          "both_valid_with_different_values": [
+            "gemma3:1b prompt event-14",
+            "gemma3:1b prompt event-15",
+            "gemma3:1b prompt event-27",
+            "gemma3:1b prompt event-34",
+            "gemma3:1b prompt order-05",
+            "gemma3:1b prompt order-11",
+            "gemma3:1b prompt order-21",
+            "gemma3:1b prompt order-29",
+            "gemma3:1b prompt order-37",
+            "gemma3:1b prompt recipe-07",
+            "gemma3:1b prompt recipe-10",
+            "gemma3:1b prompt recipe-13",
+            "gemma3:1b prompt recipe-14",
+            "gemma3:1b prompt recipe-21",
+            "gemma3:1b prompt recipe-23",
+            "gemma3:1b prompt recipe-27",
+            "gemma3:1b prompt recipe-29",
+            "gemma3:1b prompt recipe-31",
+            "gemma3:1b prompt recipe-37",
+            "gemma3:1b prompt recipe-39",
+            "gemma3:1b prompt review-39"
+          ]
+        }
+      },
+      "problems_in_first_replies": {
+        "code fence": 120,
+        "copied the schema": 39,
+        "schema: extra field": 11,
+        "schema: missing": 11,
+        "unescaped quote in a string": 11,
+        "repeated key": 3,
+        "schema: wrong type": 1
+      }
+    },
+    "gemma3:1b, schema mode": {
+      "replies": 120,
+      "retries": 0,
+      "steps": {
+        "Raw (jsonDecode)": {
+          "valid": 120,
+          "valid_percent": 100.0,
+          "valid_95_percent_interval": [
+            96.9,
+            100.0
+          ],
+          "all_fields_right": 18,
+          "valid_with_a_wrong_field": 102
+        },
+        "Extracted": {
+          "valid": 120,
+          "valid_percent": 100.0,
+          "valid_95_percent_interval": [
+            96.9,
+            100.0
+          ],
+          "all_fields_right": 18,
+          "valid_with_a_wrong_field": 102
+        },
+        "Repaired (StructuredKit, no retry)": {
+          "valid": 120,
+          "valid_percent": 100.0,
+          "valid_95_percent_interval": [
+            96.9,
+            100.0
+          ],
+          "all_fields_right": 18,
+          "valid_with_a_wrong_field": 102
+        },
+        "Retried (StructuredKit, one retry)": {
+          "valid": 120,
+          "valid_percent": 100.0,
+          "valid_95_percent_interval": [
+            96.9,
+            100.0
+          ],
+          "all_fields_right": 18,
+          "valid_with_a_wrong_field": 102
+        }
+      },
+      "other_packages": {
+        "partial_json 0.2.0": {
+          "valid": 120,
+          "valid_percent": 100.0,
+          "valid_95_percent_interval": [
+            96.9,
+            100.0
+          ],
+          "all_fields_right": 18,
+          "valid_with_a_wrong_field": 102,
+          "only_structured_kit_valid": [],
+          "only_this_package_valid": [],
+          "both_valid_with_different_values": []
+        },
+        "partial_json 0.2.0, repairJson": {
+          "valid": 120,
+          "valid_percent": 100.0,
+          "valid_95_percent_interval": [
+            96.9,
+            100.0
+          ],
+          "all_fields_right": 18,
+          "valid_with_a_wrong_field": 102,
+          "only_structured_kit_valid": [],
+          "only_this_package_valid": [],
+          "both_valid_with_different_values": []
+        },
+        "llm_schema 0.1.0": {
+          "valid": 120,
+          "valid_percent": 100.0,
+          "valid_95_percent_interval": [
+            96.9,
+            100.0
+          ],
+          "all_fields_right": 18,
+          "valid_with_a_wrong_field": 102,
+          "only_structured_kit_valid": [],
+          "only_this_package_valid": [],
+          "both_valid_with_different_values": []
+        },
+        "json_repair_flutter 2.0.2": {
+          "valid": 120,
+          "valid_percent": 100.0,
+          "valid_95_percent_interval": [
+            96.9,
+            100.0
+          ],
+          "all_fields_right": 18,
+          "valid_with_a_wrong_field": 102,
+          "only_structured_kit_valid": [],
+          "only_this_package_valid": [],
+          "both_valid_with_different_values": []
+        }
+      },
+      "problems_in_first_replies": {}
+    },
+    "granite4.1:3b, prompt mode": {
+      "replies": 120,
+      "retries": 7,
+      "steps": {
+        "Raw (jsonDecode)": {
+          "valid": 113,
+          "valid_percent": 94.2,
+          "valid_95_percent_interval": [
+            88.4,
+            97.1
+          ],
+          "all_fields_right": 83,
+          "valid_with_a_wrong_field": 30
+        },
+        "Extracted": {
+          "valid": 113,
+          "valid_percent": 94.2,
+          "valid_95_percent_interval": [
+            88.4,
+            97.1
+          ],
+          "all_fields_right": 83,
+          "valid_with_a_wrong_field": 30
+        },
+        "Repaired (StructuredKit, no retry)": {
+          "valid": 113,
+          "valid_percent": 94.2,
+          "valid_95_percent_interval": [
+            88.4,
+            97.1
+          ],
+          "all_fields_right": 83,
+          "valid_with_a_wrong_field": 30
+        },
+        "Retried (StructuredKit, one retry)": {
+          "valid": 116,
+          "valid_percent": 96.7,
+          "valid_95_percent_interval": [
+            91.7,
+            98.7
+          ],
+          "all_fields_right": 86,
+          "valid_with_a_wrong_field": 30
+        }
+      },
+      "other_packages": {
+        "partial_json 0.2.0": {
+          "valid": 113,
+          "valid_percent": 94.2,
+          "valid_95_percent_interval": [
+            88.4,
+            97.1
+          ],
+          "all_fields_right": 83,
+          "valid_with_a_wrong_field": 30,
+          "only_structured_kit_valid": [],
+          "only_this_package_valid": [],
+          "both_valid_with_different_values": []
+        },
+        "partial_json 0.2.0, repairJson": {
+          "valid": 113,
+          "valid_percent": 94.2,
+          "valid_95_percent_interval": [
+            88.4,
+            97.1
+          ],
+          "all_fields_right": 83,
+          "valid_with_a_wrong_field": 30,
+          "only_structured_kit_valid": [],
+          "only_this_package_valid": [],
+          "both_valid_with_different_values": []
+        },
+        "llm_schema 0.1.0": {
+          "valid": 113,
+          "valid_percent": 94.2,
+          "valid_95_percent_interval": [
+            88.4,
+            97.1
+          ],
+          "all_fields_right": 83,
+          "valid_with_a_wrong_field": 30,
+          "only_structured_kit_valid": [],
+          "only_this_package_valid": [],
+          "both_valid_with_different_values": []
+        },
+        "json_repair_flutter 2.0.2": {
+          "valid": 117,
+          "valid_percent": 97.5,
+          "valid_95_percent_interval": [
+            92.9,
+            99.1
+          ],
+          "all_fields_right": 83,
+          "valid_with_a_wrong_field": 34,
+          "only_structured_kit_valid": [],
+          "only_this_package_valid": [
+            "granite4.1:3b prompt recipe-02",
+            "granite4.1:3b prompt recipe-05",
+            "granite4.1:3b prompt recipe-14",
+            "granite4.1:3b prompt recipe-37"
+          ],
+          "both_valid_with_different_values": []
+        }
+      },
+      "problems_in_first_replies": {
+        "unescaped quote in a string": 7
+      }
+    },
+    "granite4.1:3b, schema mode": {
+      "replies": 120,
+      "retries": 0,
+      "steps": {
+        "Raw (jsonDecode)": {
+          "valid": 120,
+          "valid_percent": 100.0,
+          "valid_95_percent_interval": [
+            96.9,
+            100.0
+          ],
+          "all_fields_right": 82,
+          "valid_with_a_wrong_field": 38
+        },
+        "Extracted": {
+          "valid": 120,
+          "valid_percent": 100.0,
+          "valid_95_percent_interval": [
+            96.9,
+            100.0
+          ],
+          "all_fields_right": 82,
+          "valid_with_a_wrong_field": 38
+        },
+        "Repaired (StructuredKit, no retry)": {
+          "valid": 120,
+          "valid_percent": 100.0,
+          "valid_95_percent_interval": [
+            96.9,
+            100.0
+          ],
+          "all_fields_right": 82,
+          "valid_with_a_wrong_field": 38
+        },
+        "Retried (StructuredKit, one retry)": {
+          "valid": 120,
+          "valid_percent": 100.0,
+          "valid_95_percent_interval": [
+            96.9,
+            100.0
+          ],
+          "all_fields_right": 82,
+          "valid_with_a_wrong_field": 38
+        }
+      },
+      "other_packages": {
+        "partial_json 0.2.0": {
+          "valid": 120,
+          "valid_percent": 100.0,
+          "valid_95_percent_interval": [
+            96.9,
+            100.0
+          ],
+          "all_fields_right": 82,
+          "valid_with_a_wrong_field": 38,
+          "only_structured_kit_valid": [],
+          "only_this_package_valid": [],
+          "both_valid_with_different_values": []
+        },
+        "partial_json 0.2.0, repairJson": {
+          "valid": 120,
+          "valid_percent": 100.0,
+          "valid_95_percent_interval": [
+            96.9,
+            100.0
+          ],
+          "all_fields_right": 82,
+          "valid_with_a_wrong_field": 38,
+          "only_structured_kit_valid": [],
+          "only_this_package_valid": [],
+          "both_valid_with_different_values": []
+        },
+        "llm_schema 0.1.0": {
+          "valid": 120,
+          "valid_percent": 100.0,
+          "valid_95_percent_interval": [
+            96.9,
+            100.0
+          ],
+          "all_fields_right": 82,
+          "valid_with_a_wrong_field": 38,
+          "only_structured_kit_valid": [],
+          "only_this_package_valid": [],
+          "both_valid_with_different_values": []
+        },
+        "json_repair_flutter 2.0.2": {
+          "valid": 120,
+          "valid_percent": 100.0,
+          "valid_95_percent_interval": [
+            96.9,
+            100.0
+          ],
+          "all_fields_right": 82,
+          "valid_with_a_wrong_field": 38,
+          "only_structured_kit_valid": [],
+          "only_this_package_valid": [],
+          "both_valid_with_different_values": []
+        }
+      },
+      "problems_in_first_replies": {}
+    },
+    "All models, prompt mode": {
+      "replies": 360,
+      "retries": 136,
+      "steps": {
+        "Raw (jsonDecode)": {
+          "valid": 170,
+          "valid_percent": 47.2,
+          "valid_95_percent_interval": [
+            42.1,
+            52.4
+          ],
+          "all_fields_right": 99,
+          "valid_with_a_wrong_field": 71
+        },
+        "Extracted": {
+          "valid": 224,
+          "valid_percent": 62.2,
+          "valid_95_percent_interval": [
+            57.1,
+            67.1
+          ],
+          "all_fields_right": 115,
+          "valid_with_a_wrong_field": 109
+        },
+        "Repaired (StructuredKit, no retry)": {
+          "valid": 224,
+          "valid_percent": 62.2,
+          "valid_95_percent_interval": [
+            57.1,
+            67.1
+          ],
+          "all_fields_right": 115,
+          "valid_with_a_wrong_field": 109
+        },
+        "Retried (StructuredKit, one retry)": {
+          "valid": 239,
+          "valid_percent": 66.4,
+          "valid_95_percent_interval": [
+            61.4,
+            71.1
+          ],
+          "all_fields_right": 120,
+          "valid_with_a_wrong_field": 119
+        }
+      },
+      "other_packages": {
+        "partial_json 0.2.0": {
+          "valid": 224,
+          "valid_percent": 62.2,
+          "valid_95_percent_interval": [
+            57.1,
+            67.1
+          ],
+          "all_fields_right": 115,
+          "valid_with_a_wrong_field": 109,
+          "only_structured_kit_valid": [],
+          "only_this_package_valid": [],
+          "both_valid_with_different_values": []
+        },
+        "partial_json 0.2.0, repairJson": {
+          "valid": 224,
+          "valid_percent": 62.2,
+          "valid_95_percent_interval": [
+            57.1,
+            67.1
+          ],
+          "all_fields_right": 115,
+          "valid_with_a_wrong_field": 109,
+          "only_structured_kit_valid": [],
+          "only_this_package_valid": [],
+          "both_valid_with_different_values": []
+        },
+        "llm_schema 0.1.0": {
+          "valid": 224,
+          "valid_percent": 62.2,
+          "valid_95_percent_interval": [
+            57.1,
+            67.1
+          ],
+          "all_fields_right": 115,
+          "valid_with_a_wrong_field": 109,
+          "only_structured_kit_valid": [],
+          "only_this_package_valid": [],
+          "both_valid_with_different_values": []
+        },
+        "json_repair_flutter 2.0.2": {
+          "valid": 228,
+          "valid_percent": 63.3,
+          "valid_95_percent_interval": [
+            58.2,
+            68.1
+          ],
+          "all_fields_right": 109,
+          "valid_with_a_wrong_field": 119,
+          "only_structured_kit_valid": [],
+          "only_this_package_valid": [
+            "granite4.1:3b prompt recipe-02",
+            "granite4.1:3b prompt recipe-05",
+            "granite4.1:3b prompt recipe-14",
+            "granite4.1:3b prompt recipe-37"
+          ],
+          "both_valid_with_different_values": [
+            "gemma3:1b prompt event-14",
+            "gemma3:1b prompt event-15",
+            "gemma3:1b prompt event-27",
+            "gemma3:1b prompt event-34",
+            "gemma3:1b prompt order-05",
+            "gemma3:1b prompt order-11",
+            "gemma3:1b prompt order-21",
+            "gemma3:1b prompt order-29",
+            "gemma3:1b prompt order-37",
+            "gemma3:1b prompt recipe-07",
+            "gemma3:1b prompt recipe-10",
+            "gemma3:1b prompt recipe-13",
+            "gemma3:1b prompt recipe-14",
+            "gemma3:1b prompt recipe-21",
+            "gemma3:1b prompt recipe-23",
+            "gemma3:1b prompt recipe-27",
+            "gemma3:1b prompt recipe-29",
+            "gemma3:1b prompt recipe-31",
+            "gemma3:1b prompt recipe-37",
+            "gemma3:1b prompt recipe-39",
+            "gemma3:1b prompt review-39",
+            "qwen3.5:0.8b prompt review-33"
+          ]
+        }
+      },
+      "problems_in_first_replies": {
+        "code fence": 126,
+        "copied the schema": 75,
+        "unescaped quote in a string": 21,
+        "schema: wrong type": 18,
+        "schema: extra field": 15,
+        "schema: missing": 11,
+        "repeated key": 3,
+        "missing comma": 1,
+        "text around the object": 1
+      }
+    },
+    "All models, schema mode": {
+      "replies": 360,
+      "retries": 0,
+      "steps": {
+        "Raw (jsonDecode)": {
+          "valid": 360,
+          "valid_percent": 100.0,
+          "valid_95_percent_interval": [
+            98.9,
+            100.0
+          ],
+          "all_fields_right": 141,
+          "valid_with_a_wrong_field": 219
+        },
+        "Extracted": {
+          "valid": 360,
+          "valid_percent": 100.0,
+          "valid_95_percent_interval": [
+            98.9,
+            100.0
+          ],
+          "all_fields_right": 141,
+          "valid_with_a_wrong_field": 219
+        },
+        "Repaired (StructuredKit, no retry)": {
+          "valid": 360,
+          "valid_percent": 100.0,
+          "valid_95_percent_interval": [
+            98.9,
+            100.0
+          ],
+          "all_fields_right": 141,
+          "valid_with_a_wrong_field": 219
+        },
+        "Retried (StructuredKit, one retry)": {
+          "valid": 360,
+          "valid_percent": 100.0,
+          "valid_95_percent_interval": [
+            98.9,
+            100.0
+          ],
+          "all_fields_right": 141,
+          "valid_with_a_wrong_field": 219
+        }
+      },
+      "other_packages": {
+        "partial_json 0.2.0": {
+          "valid": 360,
+          "valid_percent": 100.0,
+          "valid_95_percent_interval": [
+            98.9,
+            100.0
+          ],
+          "all_fields_right": 141,
+          "valid_with_a_wrong_field": 219,
+          "only_structured_kit_valid": [],
+          "only_this_package_valid": [],
+          "both_valid_with_different_values": []
+        },
+        "partial_json 0.2.0, repairJson": {
+          "valid": 360,
+          "valid_percent": 100.0,
+          "valid_95_percent_interval": [
+            98.9,
+            100.0
+          ],
+          "all_fields_right": 141,
+          "valid_with_a_wrong_field": 219,
+          "only_structured_kit_valid": [],
+          "only_this_package_valid": [],
+          "both_valid_with_different_values": []
+        },
+        "llm_schema 0.1.0": {
+          "valid": 360,
+          "valid_percent": 100.0,
+          "valid_95_percent_interval": [
+            98.9,
+            100.0
+          ],
+          "all_fields_right": 141,
+          "valid_with_a_wrong_field": 219,
+          "only_structured_kit_valid": [],
+          "only_this_package_valid": [],
+          "both_valid_with_different_values": []
+        },
+        "json_repair_flutter 2.0.2": {
+          "valid": 360,
+          "valid_percent": 100.0,
+          "valid_95_percent_interval": [
+            98.9,
+            100.0
+          ],
+          "all_fields_right": 141,
+          "valid_with_a_wrong_field": 219,
+          "only_structured_kit_valid": [],
+          "only_this_package_valid": [],
+          "both_valid_with_different_values": []
+        }
+      },
+      "problems_in_first_replies": {}
+    }
+  }
+}
