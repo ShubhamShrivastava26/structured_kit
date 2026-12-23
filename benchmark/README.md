@@ -27,3 +27,9 @@ saved are skipped, so it can be stopped and started again:
 ```bash
 dart run bin/record.dart rules
 ```
+
+Try the package's OpenAI-compatible adapter on the same server and models:
+
+```bash
+dart run bin/check_live.dart
+```
