@@ -2,3 +2,4 @@
 library;
 
 export 'src/issue.dart';
+export 'src/repair.dart';

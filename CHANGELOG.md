@@ -1,3 +1,4 @@
 ## 0.1.0-dev
 
-- Project set up. Not published.
+- Not published yet.
+- Add a streaming JSON parser that repairs common mistakes and reports each one.
