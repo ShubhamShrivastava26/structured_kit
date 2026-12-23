@@ -104,11 +104,66 @@ void main() {
     expect(second.statusOf(_name), FieldStatus.waiting);
   });
 
+  group('object', () {
+    final city = Field.string('city');
+    final seats = Field.integer('seats');
+    final venue = Field.object(
+      'venue',
+      Shape.object(
+        fields: [city, seats],
+        build: (read) => (read(city), read(seats)),
+      ),
+    );
+    final event = Shape.object(fields: [venue], build: (read) => read(venue));
+
+    test('fills in before it is complete', () {
+      final fields = _after(event, '{"venue": {"city": "Pune", "seats": 4');
+      expect(fields.peek(venue), isNull);
+      expect(fields.statusOf(venue), FieldStatus.streaming);
+      final inner = fields.object(venue);
+      expect(inner.peek(city), 'Pune');
+      expect(inner.statusOf(city), FieldStatus.complete);
+      expect(inner.peek(seats), isNull);
+
+      final whole = _after(event, '{"venue": {"city": "Pune", "seats": 40}}');
+      expect(whole.object(venue).peek(seats), 40);
+      expect(whole.peek(venue), ('Pune', 40));
+    });
+
+    test('waits before it starts, or if something else came', () {
+      for (final reply in ['', '{', '{"venue": ', '{"venue": 7}']) {
+        final inner = _after(event, reply).object(venue);
+        expect(inner.peek(city), isNull, reason: reply);
+        expect(inner.statusOf(city), FieldStatus.waiting, reason: reply);
+      }
+    });
+
+    test('works when it is optional', () {
+      final field = venue.optional();
+      final shape = Shape.object(fields: [field], build: (read) => read(field));
+      final some = _after(shape, '{"venue": {"city": "Pu');
+      expect(some.object(field).peek(city), 'Pu');
+      final none = _after(shape, '{"venue": null}');
+      expect(none.object(field).peek(city), isNull);
+      expect(none.statusOf(field), FieldStatus.complete);
+    });
+
+    test('is a snapshot too', () {
+      final parser = JsonParser()..add('{"venue": {"city": "Pu');
+      final before = freezeFields(event, parser.root).object(venue);
+      parser.add('ne", "seats": 40}}');
+      expect(before.peek(city), 'Pu');
+      expect(before.statusOf(seats), FieldStatus.waiting);
+    });
+  });
+
   test('asking for the wrong field is a mistake in the app', () {
     final fields = _after(recipeShape, '{');
     expect(() => fields.peek(_name), throwsArgumentError);
     expect(() => fields.statusOf(_name), throwsArgumentError);
     expect(() => fields.items(steps), throwsArgumentError);
+    expect(() => fields.object(title), throwsArgumentError);
+    expect(() => fields.object(steps), throwsArgumentError);
   });
 
   test('a schema shape is read with a field of the same name', () {
