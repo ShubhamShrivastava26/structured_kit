@@ -6,6 +6,7 @@ environment:
   sdk: ^3.11.0
 
 dependencies:
+  partial_json: ^0.2.0
   structured_kit:
     path: ../
 
