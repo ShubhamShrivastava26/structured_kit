@@ -46,14 +46,25 @@ final class PartialFields {
     _ => FieldStatus.streaming,
   };
 
+  /// A partial view of the object in [field]. Its fields wait until it starts.
+  ///
+  /// Throws an [ArgumentError] if the field does not hold an object.
+  PartialFields object(Field<Object?> field) {
+    final node = _find(field);
+    final shape = _withoutNull(field._shape);
+    if (shape is! ObjectShape<Object?>) {
+      throw ArgumentError.value(field.name, 'field', 'is not an object');
+    }
+    return PartialFields._(shape, node);
+  }
+
   /// A partial view of each object in the list [field], the last of which may
   /// still be arriving.
   ///
   /// Throws an [ArgumentError] if the list does not hold objects.
   List<PartialFields> items(Field<List<Object?>?> field) {
     final node = _find(field);
-    var shape = field._shape as Shape<Object?>;
-    if (shape is _NullableShape<Object?>) shape = shape._inner;
+    final shape = _withoutNull(field._shape);
     final items = shape is _ListShape<Object?> ? shape._items : null;
     if (items is! ObjectShape<Object?>) {
       throw ArgumentError.value(
@@ -67,4 +78,7 @@ final class PartialFields {
         for (final item in node.items) PartialFields._(items, item),
     ];
   }
+
+  static Shape<Object?> _withoutNull(Shape<Object?> shape) =>
+      shape is _NullableShape<Object?> ? shape._inner : shape;
 }
