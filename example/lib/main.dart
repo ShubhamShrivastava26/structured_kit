@@ -1,18 +1,38 @@
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'edge_ai_model.dart';
+import 'recipe_cubit.dart';
+import 'recipe_screen.dart';
+
 void main() {
-  runApp(const ExampleApp());
+  runApp(
+    ExampleApp(cubit: RecipeCubit(live: EdgeAiLiveModel.fromEnvironment())),
+  );
 }
 
-/// The example app. It is empty until the package has something to show.
+/// Shows how a typed value fills in while a model writes it.
 class ExampleApp extends StatelessWidget {
-  const ExampleApp({super.key});
+  const ExampleApp({required this.cubit, super.key});
+
+  final RecipeCubit cubit;
 
   @override
-  Widget build(BuildContext context) {
-    return const MaterialApp(
+  Widget build(BuildContext context) => BlocProvider(
+    create: (_) => cubit,
+    child: MaterialApp(
       title: 'StructuredKit',
-      home: Scaffold(body: Center(child: Text('StructuredKit example'))),
-    );
-  }
+      debugShowCheckedModeBanner: false,
+      theme: _theme(Brightness.light),
+      darkTheme: _theme(Brightness.dark),
+      home: const RecipeScreen(),
+    ),
+  );
+
+  static ThemeData _theme(Brightness brightness) => ThemeData(
+    colorScheme: ColorScheme.fromSeed(
+      seedColor: const Color(0xFF1B6B4A),
+      brightness: brightness,
+    ),
+  );
 }
