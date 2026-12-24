@@ -4,7 +4,7 @@ You do not need this to use the package. It is for people who want to understand
 trust or change it.
 
 ```mermaid
-flowchart LR
+flowchart TD
     F[Fields] --> S[Shape]
     S -->|JSON Schema| K[StructuredKit]
     P[Prompt] --> K
