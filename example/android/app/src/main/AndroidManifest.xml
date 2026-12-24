@@ -1,4 +1,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Only the live mode uses this, to download its model. -->
+    <uses-permission android:name="android.permission.INTERNET"/>
     <application
         android:label="StructuredKit"
         android:name="${applicationName}"
