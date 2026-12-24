@@ -17,6 +17,12 @@ Ask a language model for a typed Dart value, and show it while it arrives.
 
 The [example app](example) plays saved replies, so it runs without a model.
 
+**Guides:** [Getting started](doc/getting-started.md) ·
+[Describing data](doc/describing-data.md) · [Streaming](doc/streaming.md) ·
+[Errors and retries](doc/errors-and-retries.md) · [Repairs](doc/repairs.md) ·
+[Models](doc/models.md) · [Flutter](doc/flutter.md) · [Testing](doc/testing.md) ·
+[How it works](doc/how-it-works.md)
+
 ## Quick start
 
 ```bash
