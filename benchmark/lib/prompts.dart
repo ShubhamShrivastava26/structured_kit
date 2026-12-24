@@ -4,10 +4,20 @@ import 'schemas.dart';
 /// Which prompts may be read while writing repair rules.
 enum Split {
   /// Used to write the repair rules.
-  rules,
+  rules('rules'),
 
   /// Kept unread until the rules are frozen, then scored once.
-  heldBack,
+  heldBack('held_back');
+
+  const Split(this._folder);
+
+  final String _folder;
+
+  /// Where the first replies are.
+  String get replies => 'replies/$_folder';
+
+  /// Where the replies to the retries are.
+  String get retries => 'replies/retries/$_folder';
 }
 
 /// One prompt built from a known record, so the right answer is known.

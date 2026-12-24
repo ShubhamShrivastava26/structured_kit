@@ -39,11 +39,17 @@ jobs:
         working-directory: benchmark
     steps:
       - uses: actions/checkout@v7
-      - uses: dart-lang/setup-dart@v1
-      - run: dart pub get
+      # One of the packages it compares needs the Flutter SDK.
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter pub get
       - run: dart format --output=none --set-exit-if-changed .
       - run: dart analyze --fatal-infos
       - run: dart test
+      - name: Rebuild the results from the saved replies
+        run: dart run bin/score.dart --check
 
   example:
     name: Example app

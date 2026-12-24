@@ -1,0 +1,29 @@
+{
+  "about": "SHA-256 of the code that decides a score, taken before the held-back replies were scored.",
+  "date": "2026-12-23T23:39:06.395880Z",
+  "files": {
+    "package/lib/src/engine/prompt.dart": "5b06562c1d68f2c9ae913b5cfb0fb28eb4c63b4b0d931d97ddb3691e4d694031",
+    "package/lib/src/engine/structured_event.dart": "2a560e694ab9c5c1fd137ab201b45a4b56fd58564511cc68cc569e701729165d",
+    "package/lib/src/engine/structured_kit.dart": "d7f2f428173d003c2aaf150df7f4cec9933acf8414040475fe90b42193fea8ac",
+    "package/lib/src/engine/text_model.dart": "1159b45478bd747f3ff4234d41ab123aae000373dc7c787b30c1e1f23e211f92",
+    "package/lib/src/issue.dart": "fafd8fbcb73378c00977820c3be8f91075d7f7677cd358c6502a6b6ec0305100",
+    "package/lib/src/parse/json_node.dart": "2ef18a76151d24678b43820d36c333852ac9a84ca386cc9a992124c7ee0ba1de",
+    "package/lib/src/parse/json_parser.dart": "b2bdcae1f3fd931ecb4f34977ddc2644505f78897b28bd13d03bf8bcec9db383",
+    "package/lib/src/parse/path.dart": "d62f3ff32ca6e78b82bc270b3d5a57fad4c780f672cc4a1f3ea785578d2fb674",
+    "package/lib/src/repair.dart": "4fc4f2cd9aefa3faa8490fc7b4ecf0851d45abf54db536e8f42b8982a4c5a3d7",
+    "package/lib/src/shape/field.dart": "57c7b51cb5eef08befeb87baf3c74bf046bd59f0aae5c21f5f05bb0f659e343e",
+    "package/lib/src/shape/json_schema.dart": "449c4c03d1b5ab13f1eb2dd50f81b91489200059a87428893fd3f24dba52307f",
+    "package/lib/src/shape/object_shape.dart": "604cf7d2dea2b25968544b42e48e23f3f21a15122237b5201a97f3905d169c7f",
+    "package/lib/src/shape/parse_result.dart": "63479442781834d9399c9ab889f4a0eef339a6f84ab87741c3413366ec4ce47d",
+    "package/lib/src/shape/partial_fields.dart": "cefc9d1cb741a828cddf703470b21421ecd0844f73e9a640bef33b5fd58b3a3e",
+    "package/lib/src/shape/shape.dart": "c58445946549f950304c5f993b2bb96326a46e18a791d2ead1cbd07fa1d93600",
+    "package/lib/src/shape/value_shapes.dart": "fd0f58e5332483585688a544ba803e709a50b262f2d0e4075afc49acfbd2725f",
+    "lib/kit_run.dart": "956fa8ae5de5930e8a7277650f186cbb2bfe5cf04ae595f12e7eb57a75e0f9b6",
+    "lib/prompts.dart": "d03034517ac24eb7fa86aea61ef59d2366e81f6e424a5b22c4ddf1081ea4dbb8",
+    "lib/records.dart": "70c9d32c3dbe1f027fa80c7a245b722334a78e83e612be571093119c68c00d53",
+    "lib/schema_check.dart": "69ff4496ec1c27faa0f23eacd30dac923d4f4b83ee2ad45a1d9acb8f10f5c9c1",
+    "lib/schemas.dart": "9954c873e30bca4f1735c14f8fbb60031c7e99bf17b37bf6f50aeece828285ac",
+    "lib/scoring.dart": "a90a68ba5907532e511c2e3f35d82cca13c142a67569a5d59d380acf62816d89",
+    "lib/tools.dart": "d6c42af6f65638b3a5177c02ec4a6749eb14e4e7390162299b8b386b49dc4c24"
+  }
+}

@@ -6,7 +6,11 @@ environment:
   sdk: ^3.11.0
 
 dependencies:
+  crypto: ^3.0.6
   http: ^1.6.0
+  # Needs the Flutter SDK, so this project does too.
+  json_repair_flutter: ^2.0.2
+  llm_schema: ^0.1.0
   partial_json: ^0.2.0
   structured_kit:
     path: ../
